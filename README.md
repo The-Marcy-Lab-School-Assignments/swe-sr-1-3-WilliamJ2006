@@ -25,3 +25,18 @@ Explain the difference between the methods and explain when you would choose one
 ### Response
 
 Add your response here...
+
+The difference between `findIndex` and `indexOf` is `findIndex` is uses a **callback** function and uses a conditional to return the first index with an element that fufills that condition. `indexOf` on the other hand returns the index with an element that matches what you pass into it.
+
+I would choose `findIndex` when I don't know the specific element in the array but rather one that fits a condition like being greater than a number or less than a number, or being a string thats a certain length. I would use `indexOf` when I need the index of an element that I know is already in the array.
+
+```js
+const arrOfNames = [`Mark`, `Usher`, `Chris`, `Majeed`, `William`];
+
+// Uses a callback function and conditional, will return 2 because the string that fits the condition is index 2.
+arrOfNames.findIndex(string => string[0] === `C`)
+
+// Doesn't use callback function and will return 3 because thats where the element `Majeed` is in the array.
+// indexOf also doesn't work if you're using an array of objects and are trying to find the index of when a property is a specific value.
+arrOfNames.indexOf(`Majeed`)
+```
